@@ -1,0 +1,512 @@
+| Practical | Topic                      |    Can be done in Weka? | Easier Tool        |
+| --------- | -------------------------- | ----------------------: | ------------------ |
+| 1         | Descriptive Statistics     |                     Yes | Excel              |
+| 2         | Inferential Statistics     |                 Limited | Excel              |
+| 3         | Data Cleaning              |                     Yes | Weka / Excel       |
+| 4         | Univariate Visualization   |                     Yes | Excel / Power BI   |
+| 5         | Bivariate Visualization    |                     Yes | Excel / Power BI   |
+| 6         | Multivariate Visualization |                 Limited | Power BI / Tableau |
+| 7         | Time-Series Forecasting    | Possible but not simple | Excel / Power BI   |
+| 8         | Karl Pearson Correlation   |                     Yes | Excel              |
+| 9         | Kurtosis                   |              Not direct | Excel              |
+| 10        | Outlier Detection          |                Possible | Excel              |
+| 11        | Bowley Skewness            |              Not direct | Excel              |
+| 12        | Karl Pearson Skewness      |              Not direct | Excel              |
+| 13        | Spearman Correlation       |         Not direct/easy | Excel              |
+| 14        | SMOTE                      |                     Yes | Weka               |
+| 15        | Linear Regression          |                     Yes | Weka               |
+
+# Easiest Tool Strategy
+
+ Use Excel for:
+
+# Statistical calculations
+
+* Mean
+* Median
+* Mode
+* Standard deviation
+* Variance
+* Correlation
+* Skewness
+* Kurtosis
+* Quartiles
+* Outliers
+* Spearman Rank Correlation
+* Bowley Skewness
+
+
+ Use Weka for:
+
+# Machine learning and preprocessing
+
+* Data cleaning
+* Handling missing values
+* Removing duplicates
+* Applying filters
+* SMOTE
+* Linear regression
+* Model evaluation
+
+__________________________________________________________________________________________________________________________________________
+
+# Step-by-Step Instructions for Each Practical
+
+# Practical 1: Descriptive Statistics
+
+ Easiest Tool: Excel
+
+# Steps:
+
+1. Open dataset in Excel.
+2. Select numerical columns.
+3. Go to "Data" tab.
+4. Click "Data Analysis".
+5. Select "Descriptive Statistics".
+6. Select input range.
+7. Tick:
+   * Summary statistics
+   * Confidence level if needed
+8. Click OK.
+
+# Output includes:
+
+* Mean
+* Median
+* Mode
+* Standard deviation
+* Variance
+* Minimum
+* Maximum
+* Range
+* Count
+
+# In Weka:
+
+1. Open Weka.
+2. Click "Explorer".
+3. Go to "Preprocess".
+4. Open dataset in `.csv` or `.arff`.
+5. Click any numerical attribute.
+6. Weka shows:
+
+   * Minimum
+   * Maximum
+   * Mean
+   * Standard deviation
+   * Missing values
+   * Distinct values
+__________________________________________________________________________________________________________________________________________
+
+# Practical 2: Inferential Statistics
+
+ Easiest Tool: Excel
+
+Inferential statistics means drawing conclusions about a population from sample data.
+
+You can perform:
+
+* Hypothesis testing
+* t-test
+* z-test
+* ANOVA
+* Confidence interval
+
+# Steps in Excel:
+
+1. Open dataset.
+2. Go to "Data".
+3. Click "Data Analysis".
+4. Choose:
+   * t-Test: Two Sample Assuming Equal Variances
+   * z-Test
+   * ANOVA
+5. Select sample ranges.
+6. Enter hypothesized mean difference if needed.
+7. Click OK.
+8. Interpret p-value.
+
+# Interpretation:
+* If "p-value < 0.05", reject null hypothesis.
+* If "p-value > 0.05", fail to reject null hypothesis.
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 3: Data Cleaning
+
+ Easiest Tool: Weka / Excel
+
+# In Weka:
+
+1. Open Weka.
+2. Click "Explorer".
+3. Go to "Preprocess".
+4. Click "Open file".
+5. Load dataset.
+6. Check missing values in attribute summary.
+7. Click "Choose" under Filter.
+8. Use filters such as:
+
+# For missing values:
+`unsupervised → attribute → ReplaceMissingValues`
+
+9. Click "Apply".
+
+# For removing duplicate rows:
+`unsupervised → instance → RemoveDuplicates`
+
+10. Click "Apply".
+
+# For removing unwanted columns:
+1. Tick unwanted attribute.
+2. Click "Remove".
+
+# For converting numeric to nominal:
+`unsupervised → attribute → NumericToNominal`
+
+# For converting nominal to binary:
+`unsupervised → attribute → NominalToBinary`
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 4: Univariate Visualization
+Easiest Tool: Excel / Power BI
+
+Univariate visualization means visualizing "one variable at a time".
+
+# In Excel:
+
+1. Open dataset.
+2. Select one column.
+3. Go to "Insert".
+4. Choose chart:
+   * Histogram for numerical data
+   * Bar chart for categorical data
+   * Pie chart for category percentage
+5. Add chart title.
+6. Add axis labels.
+
+# In Weka:
+
+1. Open Weka Explorer.
+2. Load dataset.
+3. Go to the "Visualise" tab.
+4. Select one attribute.
+5. Weka shows a distribution graph.
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 5: Bivariate Visualization
+Easiest Tool: Excel
+
+Bivariate visualization means comparing "two variables".
+
+# In Excel:
+
+1. Open dataset.
+2. Select two columns.
+3. Go to "Insert".
+4. Choose:
+   * Scatter plot for numerical vs numerical
+   * Bar chart for categorical vs numerical
+   * Line chart for time vs value
+5. Add title and labels.
+6. Interpret relationship.
+
+# In Weka:
+
+1. Open dataset in Weka.
+2. Go to "Visualize" tab.
+3. Choose X-axis variable.
+4. Choose Y-axis variable.
+5. Observe pattern or relationship.
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 6: Multivariate Visualization
+Easiest Tool: Power BI
+
+Multivariate visualization means analyzing "more than two variables".
+
+Examples:
+
+* Bubble chart
+* Heatmap
+* Dashboard
+* Scatter plot with color/size
+* Matrix chart
+
+# In Power BI:
+
+1. Open Power BI.
+2. Click "Get Data".
+3. Import Excel/CSV dataset.
+4. Select visual:
+   * Scatter chart
+   * Matrix
+   * Filled map
+   * Bar chart
+5. Add fields:
+   * X-axis
+   * Y-axis
+   * Legend
+   * Size
+   * Tooltip
+6. Format the chart.
+7. Create dashboard.
+
+# Example:
+
+For sales dataset:
+* X-axis: Sales
+* Y-axis: Profit
+* Legend: Region
+* Size: Quantity
+
+This becomes a multivariate chart.
+__________________________________________________________________________________________________________________________________________
+
+# Practical 7: Time-Series Forecasting
+Easiest Tool: Excel
+
+Time-series forecasting predicts future values using past data.
+
+# In Excel:
+1. The dataset should contain:
+   * Date column
+   * Value column
+2. Select both columns.
+3. Go to the "Data" tab.
+4. Click "Forecast Sheet".
+5. Select line chart.
+6. Set forecast end date.
+7. Click "Create".
+
+# Output:
+
+Excel generates:
+* Forecast values
+* Upper confidence bound
+* Lower confidence bound
+* Forecast chart
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 8: Karl Pearson Correlation
+Easiest Tool: Excel
+
+Karl Pearson correlation measures linear relationship between two numerical variables.
+
+# In Excel:
+1. Select two numerical columns.
+2. Use formula:
+=CORREL(A2:A20,B2:B20)
+3. Press Enter.
+
+# Interpretation:
+
+* `r = +1` strong positive correlation
+* `r = -1` strong negative correlation
+* `r = 0` no correlation
+
+# In Weka:
+1. Load dataset.
+2. Go to "Visualize".
+3. Select two numeric attributes.
+4. Observe relationship visually.
+5. For exact correlation, Excel is easier.
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 9: Kurtosis
+Easiest Tool: Excel
+
+Kurtosis measures the peakedness or flatness of data distribution.
+
+# In Excel:
+1. Open dataset.
+2. Select numerical column.
+3. Use:
+=KURT(A2:A20)
+
+# Interpretation:
+* Positive kurtosis: sharp peak, heavy tails
+* Negative kurtosis: flat distribution
+* Near zero: normal-like distribution
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 10: Outlier Detection
+Easiest Tool: Excel
+
+Outliers are extreme values that are very different from the rest of the data.
+
+# Steps in Excel:
+
+1. Find Q1:
+=QUARTILE.INC(A2:A20,1)
+
+2. Find Q3:
+=QUARTILE.INC(A2:A20,3)
+
+3. Find IQR:
+=Q3-Q1
+
+4. Find lower limit:
+=Q1-(1.5*IQR)
+
+5. Find upper limit:
+=Q3+(1.5*IQR)
+
+6. Values below lower limit or above upper limit are outliers.
+
+# Chart:
+Use box plot in Excel.
+__________________________________________________________________________________________________________________________________________
+
+# Practical 11: Bowley Skewness
+Easiest Tool: Excel
+
+Bowley’s skewness is based on quartiles.
+
+# Steps in Excel:
+
+1. Find Q1:
+=QUARTILE.INC(A2:A20,1)
+
+2. Find Q2:
+=MEDIAN(A2:A20)
+
+3. Find Q3:
+=QUARTILE.INC(A2:A20,3)
+
+4. Apply formula:
+=(Q3+Q1-2*Q2)/(Q3-Q1)
+
+# Interpretation:
+
+* Positive value: positively skewed
+* Negative value: negatively skewed
+* Zero: symmetrical distribution
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 12: Karl Pearson Skewness
+Easiest Tool: Excel
+
+Karl Pearson’s coefficient of skewness measures asymmetry.
+
+# Steps in Excel:
+
+1. Find mean:
+=AVERAGE(A2:A20)
+
+2. Find median:
+=MEDIAN(A2:A20)
+
+3. Find standard deviation:
+=STDEV.S(A2:A20)
+
+4. Apply formula:
+=3*(Mean-Median)/StandardDeviation
+
+# Interpretation:
+
+* Positive value: right-skewed
+* Negative value: left-skewed
+* Zero: symmetrical
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 13: Spearman Correlation
+Easiest Tool: Excel
+
+Spearman correlation measures relationship between ranked variables.
+
+# Steps in Excel:
+
+1. Take two variables X and Y.
+2. Rank X values using:
+=RANK.AVG(A2,$A$2:$A$20,1)
+
+3. Rank Y values using:
+=RANK.AVG(B2,$B$2:$B$20,1)
+
+4. Find correlation between ranks:
+=CORREL(C2:C20,D2:D20)
+
+# Interpretation:
+
+* `+1`: perfect positive rank relationship
+* `-1`: perfect negative rank relationship
+* `0`: no rank relationship
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 14: SMOTE
+Easiest Tool: Weka
+
+SMOTE is used to handle class imbalance by generating synthetic samples for minority class.
+
+# Steps in Weka:
+
+1. Open "Weka".
+2. Click "Explorer".
+3. Go to "Preprocess".
+4. Load dataset.
+5. Make sure the target class is selected correctly.
+6. Click "Choose" under Filter.
+7. Select:
+      supervised → instance → SMOTE
+8. Click SMOTE filter name to set parameters.
+9. Set:
+   * Percentage: 100 or 200
+   * Nearest neighbors: 5
+10. Click "Apply".
+11. Check whether minority class count has increased.
+12. Save the new balanced dataset.
+
+# Summary:
+SMOTE balances the dataset by creating synthetic minority class records instead of simply duplicating old records.
+
+__________________________________________________________________________________________________________________________________________
+
+# Practical 15: Linear Regression
+Easiest Tool: Weka
+
+# Steps in Weka:
+1. Open "Weka".
+2. Click "Explorer".
+3. Go to "Preprocess".
+4. Load dataset.
+5. Make sure the target variable is numeric.
+6. Go to "Classify" tab.
+7. Click "Choose".
+8. Select:
+functions → LinearRegression
+
+9. Under Test options, choose:
+   * Use training set, or
+   * Percentage split, for example 70%
+10. Click "Start".
+11. Read output.
+
+__________________________________________________________________________________________________________________________________________
+
+| Practical No. | Dataset                             |
+| ------------- | ----------------------------------- |
+| 1             | Iris                                |
+| 2             | Titanic                             |
+| 3             | Titanic                             |
+| 4             | Iris / Titanic                      |
+| 5             | Iris / Titanic                      |
+| 6             | Iris / Titanic                      |
+| 7             | Air Passengers                      |
+| 8             | Iris                                |
+| 9             | Iris                                |
+| 10            | Iris                                |
+| 11            | Iris                                |
+| 12            | Iris                                |
+| 13            | Iris                                |
+| 14            | Pima Indians Diabetes               |
+| 15            | Boston House Price / Housing Prices |
